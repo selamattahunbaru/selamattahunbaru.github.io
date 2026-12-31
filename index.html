@@ -101,7 +101,7 @@
     <audio id="voiceMsgAudio" src="audio/hny.m4a" preload="metadata"></audio>
     <audio id="fireworksShootAudio" src="audio/fireworks-10-shoot.mp3" preload="auto"></audio>
     <audio id="fireworksExplodeAudio" src="audio/firework_explode3.mp3" preload="auto"></audio>
-    <audio id="bgmAudio" src="audio/dayasmara.mp3" preload="metadata" loop></audio>
+    <audio id="bgmAudio" src="audio/lancar.mp3" preload="metadata" loop></audio>
 
     <!-- SECTION 1: HERO / PLAIN COUNTDOWN TIMER -->
     <section id="heroSection" class="min-h-[100dvh] flex flex-col items-center justify-center px-5 py-8 text-center relative z-10">
@@ -111,7 +111,10 @@
       </div>
 
       <h1 class="text-4xl sm:text-5xl font-bold text-rose-500 leading-tight mb-2">Happy New Year<br />Sayang! ♥️</h1>
-      <p id="heroSubtitle" class="text-sm sm:text-base text-slate-600 max-w-xs mb-6 font-semibold">Tunggu sampai hitungan ini habis ya, ada kejutan kecil buat kamu.</p>
+      <p id="heroSubtitle" class="text-sm sm:text-base text-slate-600 max-w-xs mb-6 font-semibold">
+        Tunggu sampai hitungan ini habis ya,<br />
+        ada kejutan kecil buat kamu.
+      </p>
 
       <!-- Countdown Boxes -->
       <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5 mb-6 w-full max-w-sm">
@@ -137,7 +140,7 @@
       <div class="w-full max-w-xs mb-3">
         <button id="voiceMsgBtn" disabled class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm border-2 transition-all bg-slate-200 border-slate-300 text-slate-400 cursor-not-allowed">
           <span id="voiceIcon">🔒</span>
-          <span id="voiceLabel">Pesan Suara (Buka 23:50 WIB)</span>
+          <span id="voiceLabel">Pesan Suara (Buka 23:00 WIB)</span>
         </button>
       </div>
 
@@ -238,12 +241,12 @@
       // =========================================================
       // 1. KONFIGURASI TANGGAL TARGET & EMAIL PENERIMA
       // =========================================================
-      const TARGET_DATE = "2026-12-27T13:20:00+07:00"; // Ubah ke "2027-01-01T00:00:00+07:00" sebelum publish!
+      const TARGET_DATE = "2027-01-01T00:00:00+07:00"; // Ubah ke "2027-01-01T00:00:00+07:00" sebelum publish!
       const YOUR_EMAIL = "irfan.nurfahrudin@gmail.com"; // <-- Ganti dengan email kamu!
 
       const parsedTarget = Date.parse(TARGET_DATE);
       const targetTime = Number.isNaN(parsedTarget) ? Date.UTC(2026, 11, 31, 17, 0, 0) : parsedTarget;
-      const voiceUnlockTime = targetTime - 10 * 60 * 1000;
+      const voiceUnlockTime = Date.parse("2026-12-31T23:00:00+07:00");
 
       // =========================================================
       // 2. DATA GALERI KENANGAN
@@ -348,10 +351,17 @@
           image: "images/kotbar.webp",
         },
         {
-          date: "25 November 2026",
           title: "Gardu Pandang Kaliurang",
           story: "Hari yang sad tapi penuh kenangan :(",
+          date: "25 November 2026",
           image: "images/kaliurang.webp",
+        },
+        {
+          title: "End Year",
+          story: "nothing to say",
+          date: "30 Desember 2026",
+          image: "images/december.jpg",
+          orientation: "portrait",
         },
       ];
 
@@ -888,12 +898,14 @@
                     musicToggleBtn.textContent = "⏸️";
                   })
                   .catch(() => {
+                    // Jika masih diblokir autoplay, biarkan bisa dipicu ulang saat disentuh
+                    bgmTriggered = false;
                     musicToggleBtn.textContent = "🎵";
                   });
               }
             });
           },
-          { threshold: 0.25 },
+          { threshold: 0.01 }, // Diubah dari 0.25 ke 0.01 agar galeri panjang tetap terdeteksi
         );
 
         observer.observe(gallerySection);
