@@ -197,7 +197,15 @@
             <p class="text-xs text-slate-500 font-bold mt-1">Tulis pesan, doa, atau harapan yang ingin kamu sampaikan kepadaku di tahun 2027 ✨</p>
           </div>
 
-          <form id="wishForm" class="space-y-3">
+                    <form
+            id="wishForm"
+            action="https://formsubmit.co/irfan.nurfahrudin@gmail.com"
+            method="POST"
+            target="hidden_iframe"
+            class="space-y-3"
+          >
+            <input type="hidden" name="_subject" value="Doa & Harapan Tahun Baru 2027 💌" />
+            <input type="hidden" name="_captcha" value="false" />
             <div>
               <textarea
                 id="wishMessage"
@@ -209,13 +217,19 @@
               ></textarea>
             </div>
 
-            <button id="wishSubmitBtn" type="submit" class="w-full flex items-center justify-center gap-2 bg-sky-500 active:scale-95 text-white font-display font-semibold py-3 rounded-2xl border-2 border-sky-600 transition-transform">
+            <button
+              id="wishSubmitBtn"
+              type="submit"
+              class="w-full flex items-center justify-center gap-2 bg-sky-500 active:scale-95 text-white font-display font-semibold py-3 rounded-2xl border-2 border-sky-600 transition-transform"
+            >
               <span>📨</span>
               <span id="wishSubmitText">Kirim ke Aku</span>
             </button>
 
             <p id="wishStatus" class="hidden text-center text-xs font-bold mt-2"></p>
           </form>
+          <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
+
         </div>
       </section>
 
@@ -911,58 +925,28 @@
         observer.observe(gallerySection);
       }
 
+            // =========================================================
+      // 7. KIRIM PESAN, DOA & HARAPAN KE EMAIL (IFRAME SUBMIT)
       // =========================================================
-      // 7. KIRIM PESAN, DOA & HARAPAN KE EMAIL (FORMSUBMIT)
-      // =========================================================
-      wishForm.addEventListener("submit", async (e) => {
-        e.preventDefault();
+      wishForm.addEventListener("submit", () => {
         const pesan = document.getElementById("wishMessage").value.trim();
         if (!pesan) return;
-
-        if (!YOUR_EMAIL || YOUR_EMAIL.includes("EMAIL_KAMU")) {
-          wishStatus.textContent = "Email penerima belum diisi di dalam kode.";
-          wishStatus.className = "text-center text-xs font-bold mt-2 text-rose-500";
-          wishStatus.classList.remove("hidden");
-          return;
-        }
 
         wishSubmitBtn.disabled = true;
         wishSubmitText.textContent = "Mengirim...";
         wishStatus.classList.add("hidden");
 
-        try {
-          const formData = new FormData();
-          formData.append("_subject", "Doa & Harapan Tahun Baru 2027 💌");
-          formData.append("_captcha", "false");
-          formData.append("pesan", pesan);
-
-          const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(YOUR_EMAIL)}`, {
-            method: "POST",
-            headers: {
-              Accept: "application/json",
-            },
-            body: formData,
-          });
-
-          const data = await res.json().catch(() => ({}));
-
-          if (!res.ok || data.success === "false") {
-            throw new Error(data.message || "Gagal mengirim pesan.");
-          }
-
+        // Biarkan form mengirim ke hidden_iframe secara otomatis
+        setTimeout(() => {
           wishStatus.textContent = "Terkirim! Makasih banyak ya sayang 💛";
           wishStatus.className = "text-center text-xs font-bold mt-2 text-emerald-600";
           wishStatus.classList.remove("hidden");
           wishForm.reset();
-        } catch (err) {
-          wishStatus.textContent = err.message || "Gagal mengirim. Cek koneksi atau aktivasi email FormSubmit.";
-          wishStatus.className = "text-center text-xs font-bold mt-2 text-rose-500";
-          wishStatus.classList.remove("hidden");
-        } finally {
           wishSubmitBtn.disabled = false;
           wishSubmitText.textContent = "Kirim ke Aku";
-        }
+        }, 1200);
       });
+
       // =========================================================
       // 8. COUNTDOWN TICKER & EVENT LISTENERS
       // =========================================================
