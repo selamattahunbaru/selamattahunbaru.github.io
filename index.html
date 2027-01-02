@@ -1,456 +1,712 @@
-<!doctype html>
-<html lang="id">
+<!DOCTYPE html>
+<html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-    <title>Happy New Year 2027! ✨</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
-    <style>
-      :root {
-        --bg-a: #fff7ed;
-        --bg-b: #fce7f3;
-        --bg-c: #e0f2fe;
-        --ink: #334155;
-        --accent: #f43f5e;
-        --accent-2: #f59e0b;
-      }
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Irfan Nur Fahrudin | Profile</title>    
+    <meta name="description" content="" />
+    <meta name="keywords" content="" />
 
-      * {
-        box-sizing: border-box;
-        -webkit-tap-highlight-color: transparent;
-      }
+    <!-- Favicons -->
+    <link href="assets/img/icon-profile.png" rel="icon" />
+    <link href="assets/img/touch-icon-profile.png" rel="apple-touch-icon" />
 
-      body {
-        font-family: "Nunito", sans-serif;
-        color: var(--ink);
-        background: linear-gradient(160deg, var(--bg-a) 0%, var(--bg-b) 50%, var(--bg-c) 100%);
-        background-attachment: fixed;
-        margin: 0;
-        min-height: 100dvh;
-        overflow-x: hidden;
-      }
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&family=Nunito:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+      rel="stylesheet"
+    />
 
-      /* Terkunci: plain full-screen countdown sebelum Tahun Baru */
-      body.locked {
-        overflow: hidden;
-        height: 100dvh;
-      }
+    <!-- Vendor CSS Files -->
+    <link href="assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet" />
+    <link href="assets/vendor/aos/aos.css" rel="stylesheet" />
+    <link href="assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet" />
+    <link href="assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet" />
 
-      h1,
-      h2,
-      h3,
-      .font-display {
-        font-family: "Fredoka", sans-serif;
-      }
-
-      .timer-box {
-        background: rgba(255, 255, 255, 0.92);
-        border: 2px solid #fbcfe8;
-        border-radius: 1.25rem;
-        min-width: 72px;
-        padding: 0.75rem 0.5rem;
-      }
-
-      .polaroid {
-        background: #ffffff;
-        border: 2px solid #e2e8f0;
-        border-radius: 1rem;
-        padding: 0.75rem 0.75rem 1.25rem;
-        position: relative;
-        z-index: 2;
-      }
-
-      .tilt-left {
-        transform: rotate(-1.5deg);
-      }
-      .tilt-right {
-        transform: rotate(1.5deg);
-      }
-
-      #fxCanvas {
-        position: fixed;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: 50;
-      }
-
-      @keyframes floatSlow {
-        0%,
-        100% {
-          transform: translateY(0);
-        }
-        50% {
-          transform: translateY(-6px);
-        }
-      }
-      .float-slow {
-        animation: floatSlow 3.5s ease-in-out infinite;
-      }
-    </style>
+    <!-- Main CSS File -->
+    <link href="assets/css/main.css" rel="stylesheet" />
   </head>
-  <body class="locked">
-    <!-- Canvas Kembang Api & Konfeti -->
-    <canvas id="fxCanvas"></canvas>
 
-    <!-- Elemen Audio (Sesuaikan path file kamu) -->
-    <audio id="voiceMsgAudio" src="audio/hny.m4a" preload="metadata"></audio>
-    <audio id="fireworksShootAudio" src="audio/fireworks-10-shoot.mp3" preload="auto"></audio>
-    <audio id="fireworksExplodeAudio" src="audio/firework_explode3.mp3" preload="auto"></audio>
-    <audio id="bgmAudio" src="audio/lancar.mp3" preload="metadata" loop></audio>
+  <body class="index-page">
+    <header id="header" class="header dark-background d-flex flex-column justify-content-center">
+      <i class="header-toggle d-xl-none bi bi-list"></i>
 
-    <!-- SECTION 1: HERO / PLAIN COUNTDOWN TIMER -->
-    <section id="heroSection" class="min-h-[100dvh] flex flex-col items-center justify-center px-5 py-8 text-center relative z-10">
-      <div class="inline-flex items-center gap-2 bg-white/90 border-2 border-amber-200 text-amber-600 font-bold text-xs px-4 py-1.5 rounded-full mb-4 float-slow">
-        <span>🎉</span>
-        <span id="statusBadge">Menuju Tahun Baru 2027</span>
-      </div>
+      <div class="header-container d-flex flex-column align-items-start">
+        <nav id="navmenu" class="navmenu">
+          <ul>
+            <li>
+              <a href="#hero" class="active"><i class="bi bi-house navicon"></i>Home</a>
+            </li>
+            <li>
+              <a href="#about"><i class="bi bi-person navicon"></i> About</a>
+            </li>
+            <li>
+              <a href="#resume"><i class="bi bi-file-earmark-text navicon"></i> Resume</a>
+            </li>
+            <li>
+              <a href="#portfolio"><i class="bi bi-images navicon"></i> Portfolio</a>
+            </li>
+            <li>
+              <a href="#contact"><i class="bi bi-envelope navicon"></i> Contact</a>
+            </li>
+          </ul>
+        </nav>
 
-      <h1 class="text-4xl sm:text-5xl font-bold text-rose-500 leading-tight mb-2">Happy New Year<br />Sayang! ♥️</h1>
-      <p id="heroSubtitle" class="text-sm sm:text-base text-slate-600 max-w-xs mb-6 font-semibold">
-        Tunggu sampai hitungan ini habis ya,<br />
-        ada kejutan kecil buat kamu.
-      </p>
-
-      <!-- Countdown Boxes -->
-      <div class="grid grid-cols-4 gap-2.5 sm:gap-3.5 mb-6 w-full max-w-sm">
-        <div class="timer-box">
-          <div id="days" class="font-display text-3xl sm:text-4xl font-bold text-rose-500">00</div>
-          <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Hari</div>
-        </div>
-        <div class="timer-box">
-          <div id="hours" class="font-display text-3xl sm:text-4xl font-bold text-amber-500">00</div>
-          <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Jam</div>
-        </div>
-        <div class="timer-box">
-          <div id="minutes" class="font-display text-3xl sm:text-4xl font-bold text-sky-500">00</div>
-          <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Menit</div>
-        </div>
-        <div class="timer-box">
-          <div id="seconds" class="font-display text-3xl sm:text-4xl font-bold text-emerald-500">00</div>
-          <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wide">Detik</div>
+        <div class="social-links text-center">
+          <a href="https://instagram.com/irfan.north" class="instagram" target="_blank"><i class="bi bi-instagram"></i></a>
+          <a href="https://github.com/irfannurf21" class="github" target="_blank"><i class="bi bi-github"></i></a> 
+          <a href="https://linkedin.com/in/irfannurfahrudin" class="linkedin" target="_blank"><i class="bi bi-linkedin"></i></a>
         </div>
       </div>
+    </header>
 
-      <!-- Tombol Pesan Suara (Terbuka 10 menit sebelum tahun baru) -->
-      <div class="w-full max-w-xs mb-3">
-        <button id="voiceMsgBtn" disabled class="w-full flex items-center justify-center gap-2 px-5 py-3 rounded-2xl font-bold text-sm border-2 transition-all bg-slate-200 border-slate-300 text-slate-400 cursor-not-allowed">
-          <span id="voiceIcon">🔒</span>
-          <span id="voiceLabel">Pesan Suara (Buka 23:00 WIB)</span>
-        </button>
-      </div>
-
-      <!-- Tombol Rayakan Sekarang (Terkunci sebelum 00:00:00 WIB) -->
-      <div class="w-full max-w-xs">
-        <button
-          id="celebrateBtn"
-          disabled
-          class="w-full flex items-center justify-center gap-2 px-5 py-3.5 rounded-2xl font-display font-semibold text-base border-2 transition-all bg-slate-200 border-slate-300 text-slate-400 cursor-not-allowed"
-        >
-          <span id="celebrateIcon">🔒</span>
-          <span id="celebrateLabel">Rayakan Sekarang!</span>
-        </button>
-      </div>
-
-      <p id="scrollHint" class="hidden mt-7 text-xs font-bold text-rose-500 animate-bounce">Scroll ke bawah buat lihat kenangan kita ↓</p>
-    </section>
-
-    <!-- KONTEN TERBUKA (Hanya muncul saat sudah Tahun Baru 2027) -->
-    <main id="unlockedContent" class="hidden relative z-10 pb-20">
-      <!-- SECTION 2: KARTU UCAPAN -->
-      <section class="px-5 py-10 max-w-md mx-auto">
-        <div class="bg-white/95 border-2 border-rose-200 rounded-3xl p-6 text-center">
-          <div class="text-3xl mb-2">💌</div>
-          <h2 class="text-2xl font-bold text-rose-500 mb-3">Selamat Tahun Baru 2027!</h2>
-          <p class="text-sm leading-relaxed text-slate-600 font-semibold">
-            Terima kasih ya sayang, sudah menemani hari-hariku sepanjang tahun kemarin. Setiap tawa, cerita, suka duka dan perjalanan kecil bareng kamu selalu menjadi hal favoritku. Semoga di tahun 2027 ini kita lebih sehat, bahagia, dan
-            terus bikin lebih banyak kenangan indah bersama!
-          </p>
-          <div class="mt-4 inline-block bg-amber-100 text-amber-700 text-xs font-extrabold px-4 py-1.5 rounded-full">With love, from me to you ✨</div>
-        </div>
-      </section>
-
-      <!-- SECTION 3: GALERI KENANGAN DENGAN GARIS PUTUS-PUTUS -->
-      <section id="gallerySection" class="px-5 py-6 max-w-md mx-auto relative">
-        <div class="text-center mb-8">
-          <h2 class="text-2xl font-bold text-sky-600">Jejak Kenangan Kita 📸</h2>
-          <p class="text-xs text-slate-500 font-bold mt-1">Scroll pelan-pelan sambil dengerin lagu ya 🎵</p>
+    <main class="main">
+      <!-- Hero Section -->
+      <section id="hero" class="hero section">
+        <div class="background-elements">
+          <div class="bg-circle circle-1"></div>
+          <div class="bg-circle circle-2"></div>
         </div>
 
-        <!-- Container Timeline + SVG Garis Putus-Putus -->
-        <div id="timelineWrapper" class="relative space-y-10 pb-4">
-          <svg id="timelineSvg" class="absolute inset-0 w-full h-full pointer-events-none" style="z-index: 1"></svg>
-          <!-- Kartu Polaroid akan dirender otomatis oleh JS -->
-        </div>
-      </section>
+        <div class="hero-content">
+          <div class="container">
+            <div class="row align-items-center">
+              <div class="col-lg-6" data-aos="fade-right" data-aos-delay="100">
+                <div class="hero-text">
+                  <h2>Irfan Nur Fahrudin</h2>
+                  <p class="lead">I'm a <span class="typed" data-typed-items="Machine Learning Engineering, Programmer"></span></p>
+                  <p class="description">
+                    A Machine Learning enthusiast with hands-on experience in data preprocessing, model development, and analysis. Skilled in building classification, clustering, and prediction models, particularly in computer vision and
+                    text processing. Motivated to keep learning, improving technical skills, and applying machine learning techniques to solve real-world problems.
+                  </p>
 
-      <!--       <!-- SECTION 4: PESAN, DOA & HARAPAN (KIRIM KE EMAIL) -->
-      <section class="px-5 pt-6 pb-4 max-w-md mx-auto">
-        <div class="bg-white/95 border-2 border-sky-200 rounded-3xl p-6">
-          <div class="text-center mb-4">
-            <div class="text-3xl mb-1">📝</div>
-            <h2 class="text-2xl font-bold text-sky-600">Doa & Harapan Kamu</h2>
-            <p class="text-xs text-slate-500 font-bold mt-1">Tulis pesan, doa, atau harapan yang ingin kamu sampaikan kepadaku di tahun 2027 ✨</p>
+                  <div class="hero-actions">
+                    <a href="#portfolio" class="btn btn-primary">View My Work</a>
+                    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+                  </div>
+
+                  <div class="social-links">
+                    <a href="https://instagram.com/irfan.north" class="instagram" target="_blank"><i class="bi bi-instagram"></i></a>
+                    <a href="https://github.com/irfannurf21" class="github" target="_blank"><i class="bi bi-github"></i></a> 
+                    <a href="https://linkedin.com/in/irfannurfahrudin" class="linkedin" target="_blank"><i class="bi bi-linkedin"></i></a>
+                  </div>
+                </div>
+              </div>
+
+              <div class="col-lg-6" data-aos="fade-left" data-aos-delay="200">
+                <div class="hero-visual">
+                  <div class="profile-container">
+                    <div class="profile-background"></div>
+                    <img src="assets/img/profile/profile-square-2.jpg" alt="Irfan Nur Fahrudin" class="profile-image" />
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
+        </div>
+      </section>
+      <!-- /Hero Section -->
 
-          <form id="wishForm" class="space-y-3">
-            <div>
-              <textarea
-                id="wishMessage"
-                name="pesan"
-                rows="4"
-                placeholder="Tulis semua yang ingin kamu sampaikan di sini..."
-                required
-                class="w-full px-4 py-2.5 rounded-2xl border-2 border-slate-200 focus:border-rose-400 focus:outline-none text-sm font-semibold text-slate-700 resize-none"
-              ></textarea>
+      <!-- About Section -->
+      <section id="about" class="about section">
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="row">
+            <div class="col-lg-5" data-aos="zoom-in" data-aos-delay="200">
+              <div class="profile-card">
+                <div class="profile-header">
+                  <div class="profile-image">
+                    <img src="assets/img/profile/profile-square-1.jpg" alt="Profile Image" class="img-fluid" />
+                  </div>
+                  <div class="profile-badge">
+                    <i class="bi bi-check-circle-fill"></i>
+                  </div>
+                </div>
+
+                <div class="profile-content">
+                  <h3>Irfan Nur Fahrudin</h3>
+                  <p class="profession">Machine Learning Engineer &amp; Programmer</p>
+
+                  <div class="contact-links">
+                    <a href="mailto:irfan.nurfahrudin@gmail.com" class="contact-item">
+                      <i class="bi bi-envelope"></i>
+                      irfan.nurfahrudin@gmail.com
+                    </a>
+                    <a href="tel:+628156946737" class="contact-item">
+                      <i class="bi bi-telephone"></i>
+                      +62 815 6946 737
+                    </a>
+                    <a href="#about" class="contact-item">
+                      <i class="bi bi-geo-alt"></i>
+                      Kulon Progo, Yogyakarta
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            <button id="wishSubmitBtn" type="submit" class="w-full flex items-center justify-center gap-2 bg-sky-500 active:scale-95 text-white font-display font-semibold py-3 rounded-2xl border-2 border-sky-600 transition-transform">
-              <span>📨</span>
-              <span id="wishSubmitText">Kirim ke Aku</span>
-            </button>
+            <div class="col-lg-7" data-aos="fade-left" data-aos-delay="300">
+              <div class="about-content">
+                <div class="section-header">
+                  <span class="badge-text">Get to Know Me</span>
+                  <h2>Passionate About AI / ML</h2>
+                </div>
 
-            <p id="wishStatus" class="hidden text-center text-xs font-bold mt-2"></p>
-          </form>
+                <div class="description">
+                  <p>
+                    I am an individual with a deep passion for Artificial Intelligence (AI) and Machine Learning (ML). Driven by a desire to continuously learn and innovate, I strive to place myself at the forefront of technology. For me,
+                    AI/ML is not just a technical field, but also a powerful tool for understanding the complexity of data and solving real-world challenges.
+                  </p>
+
+                  <p>
+                    My vision is to apply this spirit and principle of hard work to ethical and impactful AI/ML applications. My primary focus is on transforming technical knowledge into practical solutions, from predictive model
+                    development to intelligent automation systems. I am committed to realizing the extraordinary potential of this technology to create new insights and valuable contributions.
+                  </p>
+                </div>
+
+                <div class="details-grid">
+                  <div class="detail-row">
+                    <div class="detail-item">
+                      <span class="detail-label">Specialization</span>
+                      <span class="detail-value">ML Engineer &amp; Programmer</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Experience Level</span>
+                      <span class="detail-value">Junior</span>
+                    </div>
+                  </div>
+                  <div class="detail-row">
+                    <div class="detail-item">
+                      <span class="detail-label">Education</span>
+                      <span class="detail-value">Informatics, Universitas Mercu Buana Yogyakarta</span>
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Languages</span>
+                      <span class="detail-value">Indonesia, English, Javanese</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="cta-section">
+                  <a href="assets/resume/resume-Irfan-Nur-Fahrudin(apr,2026).pdf" class="btn btn-primary" download target="_blank" rel="noopener noreferrer">
+                  <i class="bi bi-download"></i>
+                  Download Resume
+              </a>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
+      <!-- /About Section -->
 
-      <!-- SECTION 5: FOOTER -->
-      <footer class="px-5 pt-6 pb-6 text-center max-w-md mx-auto">
-        <button id="confettiAgainBtn" disabled class="inline-flex items-center gap-2 bg-rose-500 active:scale-95 text-white font-display font-semibold px-6 py-3 rounded-2xl border-2 border-rose-600 transition-transform">
-          🎊 Lempar Konfeti Lagi
-        </button>
-        <p class="text-xs text-slate-400 font-bold mt-5">Dibuat khusus untuk merayakan Tahun Baru 2027<br />bersamamu ♥️</p>
-      </footer>
+      <!-- Skills Section -->
+      <section id="skills" class="skills section">
+        <!-- Section Title -->
+        <div class="container section-title" data-aos="fade-up">
+          <h2>Skills</h2>
+          <p>This set of skills represents my core technical competencies required to website, implement, and optimize Machine Learning-based systems.</p>
+        </div>
+        <!-- End Section Title -->
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="row">
+            <div class="col-lg-6">
+              <div class="skills-category" data-aos="fade-up" data-aos-delay="200">
+                <div class="skills-animation">
+                  <div class="skill-item">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <h4>Python (Fundamental for ML & AI)</h4>
+                      <span class="skill-percentage">90%</span>
+                    </div>
+                    <div class="progress">
+                      <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="skill-tooltip">Strong command of Python for scripting, ML model development, and system integration.</div>
+                  </div>
+
+                  <div class="skill-item">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <h4>TensorFlow / PyTorch (Framework ML)</h4>
+                      <span class="skill-percentage">90%</span>
+                    </div>
+                    <div class="progress">
+                      <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="skill-tooltip">Expertise in building, training, and implementing Deep Learning models.</div>
+                  </div>
+
+                  <div class="skill-item">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <h4>Scikit-learn (Machine Learning library)</h4>
+                      <span class="skill-percentage">85%</span>
+                    </div>
+                    <div class="progress">
+                      <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="skill-tooltip">Experience in classification, regression, clustering, and validation of classic ML models.</div>
+                  </div>
+                </div>
+              </div>
+              <!-- End Left Column -->
+            </div>
+
+            <div class="col-lg-6">
+              <div class="skills-category" data-aos="fade-up" data-aos-delay="300">
+                <div class="skills-animation">
+                  <div class="skill-item">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <h4>Pandas & NumPy (Data processing)</h4>
+                      <span class="skill-percentage">90%</span>
+                    </div>
+                    <div class="progress">
+                      <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="skill-tooltip">Efficient manipulation, cleaning, and analysis of structural data.</div>
+                  </div>
+
+                  <div class="skill-item">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <h4>Matplotlib & Seaborn (Data visualization)</h4>
+                      <span class="skill-percentage">90%</span>
+                    </div>
+                    <div class="progress">
+                      <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="skill-tooltip">Creating informative data visualizations for model exploration and presentation.</div>
+                  </div>
+
+                  <div class="skill-item">
+                    <div class="d-flex justify-content-between align-items-center">
+                      <h4>SQL</h4>
+                      <span class="skill-percentage">85%</span>
+                    </div>
+                    <div class="progress">
+                      <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                    <div class="skill-tooltip">Extracting, manipulating, and managing data from relational databases.</div>
+                  </div>
+                </div>
+              </div>
+              <!-- End Right column -->
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- /Skills Section -->
+
+      <!-- Resume Section -->
+      <section id="resume" class="resume section">
+        <!-- Section Title -->
+        <div class="container section-title" data-aos="fade-up">
+          <h2>Resume</h2>
+        </div>
+        <!-- End Section Title -->
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="row gy-4">
+            <!-- Left column with summary and contact -->
+            <div class="col-lg-4">
+              <div class="resume-side" data-aos="fade-right" data-aos-delay="100">
+                <div class="profile-img mb-4">
+                  <img src="assets/img/profile/profile-square-2.jpg" alt="Profile" class="img-fluid rounded" />
+                </div>
+
+                <h3>Summary</h3>
+                <p style="text-align: justify;">Passionate and results-driven Machine Learning Engineer (Junior Level) with hands-on experience in developing ML solutions. Proficient in Python, TensorFlow/PyTorch, and data engineering using Pandas/NumPy. Proven ability to apply Deep Learning models (LSTM, CNN) to solve real-world problems, specifically demonstrated through a stock prediction capstone project and computer vision (Batik segmentation). Committed to team collaboration to translate complex data into deployable models, focusing on delivering ethical and impactful AI solutions such as prediction systems and computer vision applications.</p>
+
+                <h3 class="mt-4">Contact Information</h3>
+                <ul class="contact-info list-unstyled">
+                  <li><i class="bi bi-geo-alt"></i> Kulon Progo, Yogyakarta.</li>
+                  <li><i class="bi bi-envelope"></i> irfan.nurfahrudin@gmail.com</li>
+                  <li><i class="bi bi-phone"></i> +62 8156946737</li>
+                  <li><i class="bi bi-linkedin"></i> irfannurfahrudin</li>
+                </ul>
+
+                <div class="skills-animation mt-4">
+                  <h3>Soft Skills</h3>
+                  
+                  <div class="skill-item">
+                    <div class="d-flex justify-content-between">
+                      <span>Time Management & Organization</span>
+                      <span>85%</span>
+                    </div>
+                    <div class="progress">
+                      <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                  </div>
+                  
+                  <div class="skill-item">
+                    <div class="d-flex justify-content-between">
+                      <span>Communication</span>
+                      <span>80%</span>
+                    </div>
+                    <div class="progress">
+                      <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                  </div>
+
+                  <div class="skill-item">
+                    <div class="d-flex justify-content-between">
+                      <span>Leadership</span>
+                      <span>80%</span>
+                    </div>
+                    <div class="progress">
+                      <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                  </div>
+
+                  <div class="skill-item">
+                    <div class="d-flex justify-content-between">
+                      <span>Problem-Solving</span>
+                      <span>85%</span>
+                    </div>
+                    <div class="progress">
+                      <div class="progress-bar" role="progressbar" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                  </div>
+                  
+                  <div class="skill-item">
+                    <div class="d-flex justify-content-between">
+                      <span>Teamwork & Collaboration</span>
+                      <span>90%</span>
+                    </div>
+                    <div class="progress">
+                      <div class="progress-bar" role="progressbar" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                  </div>          
+
+                  <div class="skill-item">
+                    <div class="d-flex justify-content-between">
+                      <span>Flexibility & Adaptability</span>
+                      <span>80%</span>
+                    </div>
+                    <div class="progress">
+                      <div class="progress-bar" role="progressbar" aria-valuenow="80" aria-valuemin="0" aria-valuemax="100"></div>
+                    </div>
+                  </div>
+
+
+                  <div class="cta-section">
+                  <a href="assets/resume/resume-Irfan-Nur-Fahrudin(apr,2026).pdf" class="btn btn-primary" download target="_blank" rel="noopener noreferrer">
+                      <i class="bi bi-download"></i>
+                      Download Resume
+                  </a>
+                </div>
+                
+                </div>
+              </div>
+            </div>
+
+            <!-- Right column with experience and education -->
+            <div class="col-lg-8 ps-4 ps-lg-5">
+              <!-- Experience Section -->
+              <div class="resume-section" data-aos="fade-up">
+                <h3><i class="bi bi-briefcase me-2"></i>Experience</h3>
+
+                <div class="resume-item">
+                  <h4>Coding Camp 2025 Powered by DBS Foundation | Machine Learning Engineer (Cohort University)</h4>
+                  <h5>February 2025 - June 2025</h5>
+                  <p class="company"><i class="bi bi-building"></i> Dicoding Indonesia.</p>
+                  <ul>
+                    <li>Successfully completed intensive training (DBS Foundation Coding Camp 2025), covering core Deep Learning (LSTM, CNN) and ML fundamentals (Clustering, Classification, prediction, NLP).</li>
+                    <li>Developing a capstone project on stock prediction, by implementing an end-to-end solution using LSTM models for time series forecasting.</li>
+                    <li>Collaborated effectively within a technical team (2 ML Engineers, 3 FE/BE Engineers) to manage the entire product lifecycle, from data pipeline and modeling to API, deployment, and visualization dashboard.</li>
+                    <li>Executed technical optimization, including comprehensive time series data preprocessing, feature engineering, and rigorous hyperparameter tuning.</li>
+                    <li>Model evaluation was performed using standard regression metrics (RMSE, MAE) to ensure prediction accuracy met project standards.</li>
+                  </ul>
+                </div>
+
+                <div class="resume-item">
+                  <h4>Crew Member Wedding Organizer</h4>
+                  <h5>June 2024 - November 2025</h5>
+                  <p class="company"><i class="bi bi-building"></i> Eleena Wedding Organizer, Yogyakarta.</p>
+                  <ul>
+                    <li>Managed and led full wedding event operations, ensuring seamless execution of the entire sequence of events, from setup to final closing.</li>
+                    <li>Functioned as the Event Leader, proactively troubleshooting logistical issues and maintaining communication flow between the internal crew, vendors, and venue staff.</li>
+                    <li>Served as Stage Manager, efficiently organizing and directing all activities within the stage and main performance area.</li>
+                    <li>Established and maintained real-time coordination with the Master of Ceremony (MC), performers, and technical team to ensure smooth transitions and flawless delivery of stage programs.</li>
+                  </ul>
+                </div>
+              </div>
+
+              <!-- Education Section -->
+              <div class="resume-section" data-aos="fade-up" data-aos-delay="100">
+                <h3><i class="bi bi-mortarboard me-2"></i>Education</h3>
+
+                <div class="resume-item">
+                  <h4>Bachelor of Computer Science</h4>
+                  <h5>September 2022 - February 2026</h5>
+                  <p class="company"><i class="bi bi-building"></i> Universitas Mercu Buana Yogyakarta</p>
+                  <ul>
+                    <li><p>1st Place Winner, Programming Competition at the 17th FTI Mercu Buana Yogyakarta Dies Natalis (December, 2025)</p></li>
+                    <li><p>Best Graduate of the Study Program (April 2026)</p></li>
+                    <li><p>Relevant coursework: Computer Programming, Network, Database, Website Development, AI & Neural Network</p></li>
+                    <li><p>GPA: 3.77</p></li>
+                  </ul>
+                </div>
+
+              <!-- Certifications Section -->
+              <div class="resume-section" data-aos="fade-up" data-aos-delay="200">
+                <h3><i class="bi bi-award me-2"></i>Certifications</h3>
+
+                <div class="resume-item">
+                  <h4>Microsoft Certified: Azure AI Fundamentals</h4>
+                  <h5>2026</h5>
+                  <p class="company"><i class="bi bi-building"></i> Microsoft</p>
+                  <ul>
+                    <li><p>Subject : Fundamental Machine Learning Concepts, Anomaly Detection, and Computer Vision. </p></li>
+                    <li><p>Score: 876</p></li>
+                  </ul>
+                </div>
+                <div class="resume-item">
+                  <h4>Coding Camp 2025 Powered by DBS Foundation | Machine Learning Engineer (Cohort University)</h4>
+                  <h5>2025</h5>
+                  <p class="company"><i class="bi bi-building"></i> Dicoding Indonesia</p>
+                  <ul>
+                    <li><p>Subject : CNN, Deep Learning, Clustering, Classification, Prediction, Sentyment Analysis. </p></li>
+                    <li><p>Average Score: 89.4</p></li>
+                    <li><p>Capstone Score: 95.4</p></li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- /Resume Section -->
+
+      <!-- Portfolio Section -->
+      <section id="portfolio" class="portfolio section">
+        <!-- Section Title -->
+        <div class="container section-title" data-aos="fade-up">
+          <h2>Portfolio</h2>
+          <p>
+          </p>
+        </div>
+        <!-- End Section Title -->
+
+        <div class="container" data-aos="fade-up" data-aos-delay="100">
+          <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+            <div class="row">
+              <div class="col-lg-3 filter-sidebar">
+                <div class="filters-wrapper" data-aos="fade-right" data-aos-delay="150">
+                  <ul class="portfolio-filters isotope-filters">
+                    <li data-filter="*" class="filter-active">All Projects</li>
+                    <li data-filter=".filter-machine-learning">Machine Learning</li>
+                    <li data-filter=".filter-website">Website</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="col-lg-9">
+                <div class="row gy-4 portfolio-container isotope-container" data-aos="fade-up" data-aos-delay="200">
+                  <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-machine-learning">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/segmentasi-batik.png" class="img-fluid" alt="Portfolio Image" loading="lazy" />
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <span class="category">Machine learning</span>
+                          <h4>Segmentation of Yogyakarta batik patterns using segnet</h4>
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/segmentasi-batik.png" class="glightbox" title="Segmentation of Yogyakarta batik patterns using segnet"><i class="bi bi-plus-lg"></i></a>
+                            <a href="portfolio-details-segmentasi-batik.html" title="More Details"><i class="bi bi-arrow-right"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  
+                  <!-- End Portfolio Item -->
+
+                  <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-machine-learning">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/RuangML/RuangML.png" class="img-fluid" alt="Portfolio Image" loading="lazy" />
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <span class="category">Machine learning</span>
+                          <h4>RuangML-Education Fundamental Machine Learning</h4>
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/RuangML.png" class="glightbox" title="Segmentation of Yogyakarta batik patterns using segnet"><i class="bi bi-plus-lg"></i></a>
+                            <a href="portfolio-details-ruangml.html" title="More Details"><i class="bi bi-arrow-right"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                 
+                  <!-- End Portfolio Item -->
+
+                  <div class="col-lg-6 col-md-6 portfolio-item isotope-item filter-website">
+                    <div class="portfolio-wrap">
+                      <img src="assets/img/portfolio/BRB/web1.png" class="img-fluid" alt="Portfolio Image" loading="lazy" />
+                      <div class="portfolio-info">
+                        <div class="content">
+                          <span class="category">Website</span>
+                          <h4>BRB - Bandung Real-Estate Benchmark</h4>
+                          <div class="portfolio-links">
+                            <a href="assets/img/portfolio/BRB/web1.png" class="glightbox" title="Segmentation of Yogyakarta batik patterns using segnet"><i class="bi bi-plus-lg"></i></a>
+                            <a href="portfolio-details-brb.html" title="More Details"><i class="bi bi-arrow-right"></i></a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                 
+                  <!-- End Portfolio Item -->
+                   
+                </div>
+                <!-- End Portfolio Container -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- /Portfolio Section -->
+
+      <!-- Contact Section -->
+      <section id="contact" class="contact section">
+        <!-- Section Title -->
+        <div class="container section-title" data-aos="fade-up">
+          <h2>Contact</h2>
+          <p></p>
+        </div>
+        <!-- End Section Title -->
+
+        <div class="container">
+          <div class="row g-4 g-lg-5">
+
+            <div class="col-lg-7 offset-lg-2">
+              <div class="contact-form">
+                <h3>Get In Touch</h3>
+                <p></p>
+
+                  <form action="#" method="POST" class="php-email-form">
+                    <div class="row gy-4">
+                    <div class="col-md-6">
+                      <input type="text" name="name" class="form-control" placeholder="Your Name" required="" />
+                    </div>
+
+                    <div class="col-md-6">
+                      <input type="email" class="form-control" name="email" placeholder="Your Email" required="" name="_replyto" />
+                    </div>
+
+                    <div class="col-12">
+                      <input type="text" class="form-control" name="subject" placeholder="Subject" required="" />
+                    </div>
+
+                    <div class="col-12">
+                      <textarea class="form-control" name="message" rows="6" placeholder="Message" required=""></textarea>
+                    </div>
+
+                    <div class="col-12 text-center">
+                      <div class="loading">Loading</div>
+                      <div class="error-message"></div>
+                      <div class="sent-message">Your message has been sent. Thank you!</div>
+
+                      <button type="submit" class="btn">Send Message</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- /Contact Section -->
     </main>
 
-    <!-- Tombol Mini Kontrol Musik (Muncul setelah tahun baru) -->
-    <button
-      id="musicToggleBtn"
-      class="hidden fixed bottom-5 right-5 z-40 w-12 h-12 rounded-full bg-white border-2 border-rose-300 text-rose-500 flex items-center justify-center text-lg shadow-sm active:scale-95 transition-transform"
-      aria-label="Play or Pause Music"
-    >
-      🎵
-    </button>
+    <footer id="footer" class="footer position-relative">
+      <div class="container">
+        <div class="copyright text-center">
+          <p>© 2025 <span>Copyright |</span> <strong class="px-1 sitename">Irfan Nur Fahrudin |</strong> <span>All Rights Reserved</span></p>
+        </div>
+        <div class="credits">
+          <!-- All the links in the footer should remain intact. -->
+          <!-- You can delete the links only if you've purchased the pro version. -->
+          <!-- Licensing information: https://bootstrapmade.com/license/ -->
+          <!-- Purchase the pro version with working PHP/AJAX contact form: [buy-url] -->
+          websiteed by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Scroll Top -->
+    <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="bi bi-arrow-up-short"></i></a>
+
+    <!-- Preloader -->
+    <div id="preloader"></div>
+
+    <!-- Vendor JS Files -->
+    <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/vendor/aos/aos.js"></script>
+    <script src="assets/vendor/typed.js/typed.umd.js"></script>
+    <script src="assets/vendor/purecounter/purecounter_vanilla.js"></script>
+    <script src="assets/vendor/waypoints/noframework.waypoints.js"></script>
+    <script src="assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+    <script src="assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+    <script src="assets/vendor/glightbox/js/glightbox.min.js"></script>
+    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
+    <script src="assets/vendor/swiper/swiper-bundle.min.js"></script>
 
     <script>
-      // =========================================================
-      // 1. KONFIGURASI TANGGAL TARGET & EMAIL PENERIMA
-      // =========================================================
-      const TARGET_DATE = "2027-01-01T00:00:00+07:00"; // Ubah ke "2027-01-01T00:00:00+07:00" sebelum publish!
-      const YOUR_EMAIL = "irfan.nurfahrudin@gmail.com"; // <-- Ganti dengan email kamu!
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.querySelector('.php-email-form');
+            if (!form) return; 
 
-      const parsedTarget = Date.parse(TARGET_DATE);
-      const targetTime = Number.isNaN(parsedTarget) ? Date.UTC(2026, 11, 31, 17, 0, 0) : parsedTarget;
-      const voiceUnlockTime = Date.parse("2026-12-31T23:00:00+07:00");
+            const submitButton = form.querySelector('button[type="submit"]');
+            const sentMessage = form.querySelector('.sent-message');
+            const errorMessage = form.querySelector('.error-message');
+            const loadingDiv = form.querySelector('.loading');
+            const formspreeUrl = 'https://formspree.io/f/xldqwaww'; 
 
-      // =========================================================
-      // 2. DATA GALERI KENANGAN
-      // =========================================================
-      const memories = [
-        {
-          date: "31 Maret 2026",
-          title: "Awal kita mulai kenal",
-          story: "Obrolan kita kaku banget ya seng.",
-          image: "images/kenal.webp",
-        },
-        {
-          date: "31 Maret 2026",
-          title: "Cari yang lebih pinter kan?",
-          story: "Emang tujuanku biar kamu klepek-klepek.",
-          image: "images/terbaik.jpg",
-        },
-        {
-          date: "5 April 2026",
-          title: "Awetan siapa sayang?",
-          story: "Gincu Loreal 630 nya masih awet ngga?",
-          image: "images/gincu.webp",
-        },
-        {
-          date: "21 April 2026",
-          title: "First Date",
-          story: "Siapa yang bilang nunggu 3 bulan dulu, tapi udah baper mleyot duluan, pake sembunyi dibalik kata 'ngetes'.",
-          image: "images/first-date.webp",
-        },
-        {
-          date: "27 April 2026",
-          title: "Foto Studio",
-          story: "Kamu udah butuh pelukan yaa sayang?",
-          image: "images/studio.webp",
-          orientation: "portrait",
-        },
-        {
-          date: "31 April 2026",
-          title: "Wisudaku",
-          story: "Makasih ya sayang, udah mau dateng ke wisduaku padahal kita belom jadian",
-          image: "images/wisudaku.webp",
-          orientation: "portrait",
-        },
-        {
-          date: "9 Mei 2026",
-          title: "Jadian",
-          story: "Kamu kok mau diajak kondangan jauh-jauh e, ujungnya kita jadian meski kamu meragukanku dan aslinya kamu tu mau tapi kamu ragu aku kuat menghadapinya engga kedepannya, ya kannn?",
-          image: "images/jadian.webp",
-          orientation: "portrait",
-        },
-        {
-          date: "23 Mei 2026",
-          title: "Kopi Merapi",
-          story: "Siapa disini yang bilang kangen? Trus ngajak ke kopmer?",
-          image: "images/kopmar.webp",
-          orientation: "portrait",
-        },
-        {
-          date: "19 Juni 2026",
-          title: "Kopi Padasan",
-          story: "Sayang, kamu aslinya mau nyoba makan ditempat - tempat baru, atau aslinya cuma pengen ketemu mas?",
-          image: "images/padasan.webp",
-          orientation: "portrait",
-        },
-        {
-          date: "26 Juni 2026",
-          title: "Pacarku Sidaaangggg",
-          story: "Aku terharu loh diajak dari prepare sampai after sidangmu",
-          image: "images/sidangmu.webp",
-          orientation: "portrait",
-        },
-        {
-          date: "12 Juli 2026",
-          title: "Bukit Klangon",
-          story: "Sayaang aku seneng banget kamu mau mendakiii, aku pengen kita suatu saat mendaki atau di ketinggian bersama menikmati bentang alam yang indah",
-          image: "images/klangon.webp",
-        },
-        {
-          date: "26 September 2026",
-          title: "Pantai Ngetun",
-          story: "Sayang, sampai sekarang ini main kita paling jauhhhh, dan kita enjoy bangeeetttttt",
-          image: "images/pantai.webp",
-        },
-        {
-          date: "26 September 2026",
-          title: "Puncak Becici",
-          story: "Sayang, aslinya aku mau nyantai ngelamun bareng kamuu tapi keknya waktunya berjalan cepet banget deh",
-          image: "images/becici.webp",
-          orientation: "portrait",
-        },
-        {
-          date: "7 Oktober 2026",
-          title: "Gak ekspek",
-          story: "Acara ulang taun jogja, aku gak ekspeekkkk, rasanya pengen aku peluk baliiik tapi ada menusss",
-          image: "images/jogja.webp",
-          orientation: "portrait",
-        },
-        {
-          date: "10 Oktober 2026",
-          title: "Back to Kota Baru",
-          story: "Mengenang awal ketemu",
-          image: "images/kotbar.webp",
-        },
-        {
-          title: "Gardu Pandang Kaliurang",
-          story: "Hari yang sad tapi penuh kenangan :(",
-          date: "25 November 2026",
-          image: "images/kaliurang.webp",
-        },
-        {
-          title: "End Year",
-          story: "nothing to say",
-          date: "30 Desember 2026",
-          image: "images/december.jpg",
-          orientation: "portrait",
-        },
-      ];
+            form.addEventListener('submit', async function(e) {
+                e.preventDefault(); 
 
-      // Elemen DOM
-      const elDays = document.getElementById("days");
-      const elHours = document.getElementById("hours");
-      const elMinutes = document.getElementById("minutes");
-      const elSeconds = document.getElementById("seconds");
-      const statusBadge = document.getElementById("statusBadge");
-      const heroSubtitle = document.getElementById("heroSubtitle");
-      const scrollHint = document.getElementById("scrollHint");
-      const unlockedContent = document.getElementById("unlockedContent");
+                loadingDiv.style.display = 'block';
+                sentMessage.style.display = 'none';
+                errorMessage.style.display = 'none';
+                submitButton.disabled = true;
+                const formData = new FormData(form);
 
-      const voiceMsgBtn = document.getElementById("voiceMsgBtn");
-      const voiceIcon = document.getElementById("voiceIcon");
-      const voiceLabel = document.getElementById("voiceLabel");
-      const voiceMsgAudio = document.getElementById("voiceMsgAudio");
+                try {
+                    const response = await fetch(formspreeUrl, {
+                        method: 'POST',
+                        body: formData,
+                        headers: {
+                            'Accept': 'application/json' 
+                        }
+                    });
 
-      const celebrateBtn = document.getElementById("celebrateBtn");
-      const celebrateIcon = document.getElementById("celebrateIcon");
-      const celebrateLabel = document.getElementById("celebrateLabel");
-      const confettiAgainBtn = document.getElementById("confettiAgainBtn");
+                    loadingDiv.style.display = 'none';
 
-      const fireworksShootAudio = document.getElementById("fireworksShootAudio");
-      const fireworksExplodeAudio = document.getElementById("fireworksExplodeAudio");
-      const bgmAudio = document.getElementById("bgmAudio");
-      const musicToggleBtn = document.getElementById("musicToggleBtn");
+                    if (response.ok) {
+                        sentMessage.style.display = 'block';
+                        form.reset(); 
+                        
+                        setTimeout(() => {
+                            sentMessage.style.display = 'none';
+                        }, 5000); 
 
-      const timelineWrapper = document.getElementById("timelineWrapper");
-      const timelineSvg = document.getElementById("timelineSvg");
-
-      const wishForm = document.getElementById("wishForm");
-      const wishSubmitBtn = document.getElementById("wishSubmitBtn");
-      const wishSubmitText = document.getElementById("wishSubmitText");
-      const wishStatus = document.getElementById("wishStatus");
-
-      let isVoiceUnlocked = false;
-      let isNewYearUnlocked = false;
-      let bgmTriggered = false;
-      let countdownInterval = null;
-
-      // =========================================================
-      // 3. RENDER POLAROID & GARIS PUTUS-PUTUS SVG
-      // =========================================================
-      function renderMemories() {
-        memories.forEach((item, idx) => {
-          const alignClass = idx % 2 === 0 ? "mr-auto tilt-left" : "ml-auto tilt-right";
-          const isPortrait = item.orientation === "portrait";
-          const aspectClass = isPortrait ? "aspect-[3/4]" : "aspect-[4/3]";
-          const imgPosClass = isPortrait ? "object-top" : "object-center";
-
-          const card = document.createElement("article");
-          card.className = `polaroid w-[88%] ${alignClass}`;
-          card.innerHTML = `
-          <div class="overflow-hidden rounded-lg bg-slate-100 ${aspectClass} mb-3">
-            <img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover ${imgPosClass}" loading="lazy" />
-          </div>
-          <span class="inline-block text-[11px] font-extrabold text-amber-600 bg-amber-100 px-2.5 py-0.5 rounded-full mb-1.5">
-            ${item.date}
-          </span>
-          <h3 class="font-display text-lg font-bold text-slate-800 leading-snug mb-1">${item.title}</h3>
-          <p class="text-xs text-slate-600 font-semibold leading-relaxed">${item.story}</p>
-        `;
-          timelineWrapper.appendChild(card);
+                    } else {
+                        errorMessage.textContent = 'Oops! Gagal mengirim pesan. Silakan coba lagi.';
+                        errorMessage.style.display = 'block';
+                                          }
+                } catch (error) {
+                    loadingDiv.style.display = 'none';
+                    errorMessage.textContent = 'Terjadi kesalahan jaringan.';
+                    errorMessage.style.display = 'block';
+                } finally {
+                    submitButton.disabled = false;
+                }
+            });
         });
-      }
+    </script>
 
-      function drawTimelineDashedLine() {
-        if (unlockedContent.classList.contains("hidden")) return;
-        const cards = Array.from(timelineWrapper.querySelectorAll(".polaroid"));
-        if (cards.length < 2) return;
-
-        const wrapRect = timelineWrapper.getBoundingClientRect();
-        timelineSvg.setAttribute("viewBox", `0 0 ${wrapRect.width} ${wrapRect.height}`);
-        timelineSvg.innerHTML = "";
-
-        for (let i = 0; i < cards.length - 1; i++) {
-          const r1 = cards[i].getBoundingClientRect();
-          const r2 = cards[i + 1].getBoundingClientRect();
-
-          const x1 = r1.left - wrapRect.left + r1.width / 2;
-          const y1 = r1.top - wrapRect.top + r1.height;
-          const x2 = r2.left - wrapRect.left + r2.width / 2;
-          const y2 = r2.top - wrapRect.top;
-
-          const midY = (y1 + y2) / 2;
-          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-          path.setAttribute("d", `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`);
-          path.setAttribute("fill", "none");
-          path.setAttribute("stroke", "#fb7185");
-          path.setAttribute("stroke-width", "3");
-          path.setAttribute("stroke
+    <!-- Main JS File -->
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
