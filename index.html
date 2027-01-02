@@ -911,9 +911,11 @@
         observer.observe(gallerySection);
       }
 
-            // =========================================================
-      // 7. KIRIM PESAN, DOA & HARAPAN KE EMAIL (FORMSUBMIT JSON)
       // =========================================================
+      // 7. KIRIM PESAN, DOA & HARAPAN KE EMAIL (WEB3FORMS)
+      // =========================================================
+      const WEB3FORMS_KEY = "MASUKKAN_ACCESS_KEY_KAMU_DI_SINI";
+
       wishForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const pesan = document.getElementById("wishMessage").value.trim();
@@ -924,23 +926,22 @@
         wishStatus.classList.add("hidden");
 
         try {
-          const res = await fetch(`https://formsubmit.co/ajax/${YOUR_EMAIL}`, {
+          const res = await fetch("https://api.web3forms.com/submit", {
             method: "POST",
             headers: {
               "Content-Type": "application/json",
               Accept: "application/json",
             },
             body: JSON.stringify({
-              _subject: "Doa & Harapan Tahun Baru 2027 💌",
-              _captcha: "false",
+              access_key: WEB3FORMS_KEY,
+              subject: "Doa & Harapan Tahun Baru 2027 💌",
               pesan: pesan,
             }),
           });
 
           const data = await res.json().catch(() => ({}));
-
-          if (!res.ok || data.success === "false") {
-            throw new Error(data.message || `Gagal mengirim (HTTP ${res.status})`);
+          if (!res.ok || !data.success) {
+            throw new Error(data.message || "Gagal mengirim pesan.");
           }
 
           wishStatus.textContent = "Terkirim! Makasih banyak ya sayang 💛";
@@ -948,7 +949,7 @@
           wishStatus.classList.remove("hidden");
           wishForm.reset();
         } catch (err) {
-          wishStatus.textContent = err.message || "Gagal mengirim. Cek koneksi atau aktivasi email FormSubmit.";
+          wishStatus.textContent = err.message || "Gagal mengirim pesan. Coba lagi nanti.";
           wishStatus.className = "text-center text-xs font-bold mt-2 text-rose-500";
           wishStatus.classList.remove("hidden");
         } finally {
@@ -956,6 +957,7 @@
           wishSubmitText.textContent = "Kirim ke Aku";
         }
       });
+
 
       // =========================================================
       // 8. COUNTDOWN TICKER & EVENT LISTENERS
