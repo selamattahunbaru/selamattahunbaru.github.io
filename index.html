@@ -911,43 +911,36 @@
         observer.observe(gallerySection);
       }
 
-      // =========================================================
-      // 7. KIRIM PESAN, DOA & HARAPAN KE EMAIL (FORMSUBMIT)
+            // =========================================================
+      // 7. KIRIM PESAN, DOA & HARAPAN KE EMAIL (FORMSUBMIT JSON)
       // =========================================================
       wishForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         const pesan = document.getElementById("wishMessage").value.trim();
         if (!pesan) return;
 
-        if (!YOUR_EMAIL || YOUR_EMAIL.includes("EMAIL_KAMU")) {
-          wishStatus.textContent = "Email penerima belum diisi di dalam kode.";
-          wishStatus.className = "text-center text-xs font-bold mt-2 text-rose-500";
-          wishStatus.classList.remove("hidden");
-          return;
-        }
-
         wishSubmitBtn.disabled = true;
         wishSubmitText.textContent = "Mengirim...";
         wishStatus.classList.add("hidden");
 
         try {
-          const formData = new FormData();
-          formData.append("_subject", "Doa & Harapan Tahun Baru 2027 💌");
-          formData.append("_captcha", "false");
-          formData.append("pesan", pesan);
-
-          const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(YOUR_EMAIL)}`, {
+          const res = await fetch(`https://formsubmit.co/ajax/${YOUR_EMAIL}`, {
             method: "POST",
             headers: {
+              "Content-Type": "application/json",
               Accept: "application/json",
             },
-            body: formData,
+            body: JSON.stringify({
+              _subject: "Doa & Harapan Tahun Baru 2027 💌",
+              _captcha: "false",
+              pesan: pesan,
+            }),
           });
 
           const data = await res.json().catch(() => ({}));
 
           if (!res.ok || data.success === "false") {
-            throw new Error(data.message || "Gagal mengirim pesan.");
+            throw new Error(data.message || `Gagal mengirim (HTTP ${res.status})`);
           }
 
           wishStatus.textContent = "Terkirim! Makasih banyak ya sayang 💛";
@@ -963,6 +956,7 @@
           wishSubmitText.textContent = "Kirim ke Aku";
         }
       });
+
       // =========================================================
       // 8. COUNTDOWN TICKER & EVENT LISTENERS
       // =========================================================
