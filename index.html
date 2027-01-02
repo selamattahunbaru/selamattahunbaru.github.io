@@ -933,15 +933,18 @@
               Accept: "application/json",
             },
             body: JSON.stringify({
-              access_key: WEB3FORMS_KEY,
-              subject: "Doa & Harapan Tahun Baru 2027 💌",
-              pesan: pesan,
+              access_key: WEB3FORMS_KEY.trim(),
+              subject: "Doa & Harapan Tahun Baru 2027",
+              from_name: "Pacar Tersayang",
+              message: pesan,
             }),
           });
 
           const data = await res.json().catch(() => ({}));
+          console.log("Web3Forms response:", res.status, data);
+
           if (!res.ok || !data.success) {
-            throw new Error(data.message || "Gagal mengirim pesan.");
+            throw new Error(data.message || `Error ${res.status}`);
           }
 
           wishStatus.textContent = "Terkirim! Makasih banyak ya sayang 💛";
@@ -949,6 +952,14 @@
           wishStatus.classList.remove("hidden");
           wishForm.reset();
         } catch (err) {
+          wishStatus.textContent = err.message || "Gagal mengirim pesan. Coba lagi nanti.";
+          wishStatus.className = "text-center text-xs font-bold mt-2 text-rose-500";
+          wishStatus.classList.remove("hidden");
+        } finally {
+          wishSubmitBtn.disabled = false;
+          wishSubmitText.textContent = "Kirim ke Aku";
+        }
+        catch (err) {
           wishStatus.textContent = err.message || "Gagal mengirim pesan. Coba lagi nanti.";
           wishStatus.className = "text-center text-xs font-bold mt-2 text-rose-500";
           wishStatus.classList.remove("hidden");
