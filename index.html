@@ -959,14 +959,6 @@
           wishSubmitBtn.disabled = false;
           wishSubmitText.textContent = "Kirim ke Aku";
         }
-        catch (err) {
-          wishStatus.textContent = err.message || "Gagal mengirim pesan. Coba lagi nanti.";
-          wishStatus.className = "text-center text-xs font-bold mt-2 text-rose-500";
-          wishStatus.classList.remove("hidden");
-        } finally {
-          wishSubmitBtn.disabled = false;
-          wishSubmitText.textContent = "Kirim ke Aku";
-        }
       });
 
 
